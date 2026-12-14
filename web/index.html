@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LibraCore-C | Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <a href="index.html" class="brand">Libra<span>Core</span>-C</a>
+        <ul class="nav-links">
+            <li><a href="index.html" class="active">Dashboard</a></li>
+            <li><a href="books.html">Books</a></li>
+            <li><a href="members.html">Members</a></li>
+            <li><a href="issue.html">Issue Book</a></li>
+            <li><a href="return.html">Return Book</a></li>
+            <li><a href="reports.html">Reports</a></li>
+        </ul>
+    </nav>
+
+    <main class="container">
+        <div class="page-header">
+            <h1>Library Management Dashboard</h1>
+            <p>Static HTML &amp; CSS UI preview. Run <code>libracore_web</code> for live C backend data.</p>
+        </div>
+
+        <div class="alert alert-info">
+            Preview Mode: Open <strong>http://localhost:8080</strong> after starting <code>libracore_web</code> to use live binary file storage (<code>data/*.dat</code>).
+        </div>
+
+        <section class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-label">Active Books</div>
+                <div class="stat-value">3</div>
+            </div>
+            <div class="stat-card accent">
+                <div class="stat-label">Active Members</div>
+                <div class="stat-value">2</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">Books Issued</div>
+                <div class="stat-value">2</div>
+            </div>
+            <div class="stat-card warn">
+                <div class="stat-label">Overdue Loans</div>
+                <div class="stat-value">1</div>
+            </div>
+        </section>
+
+        <div class="two-col">
+            <section class="card">
+                <h2>Quick Actions</h2>
+                <div class="actions-cell">
+                    <a href="books.html" class="btn btn-primary">Manage Books</a>
+                    <a href="members.html" class="btn btn-primary">Manage Members</a>
+                    <a href="issue.html" class="btn btn-accent">Issue a Book</a>
+                    <a href="return.html" class="btn btn-secondary">Return a Book</a>
+                    <a href="reports.html" class="btn btn-secondary">View Reports</a>
+                </div>
+            </section>
+
+            <section class="card">
+                <h2>Library Business Rules</h2>
+                <ul class="rules-list">
+                    <li>Standard loan period: <strong>14 days</strong></li>
+                    <li>Maximum books per member: <strong>3 books</strong></li>
+                    <li>Late return fine: <strong>Rs. 5 per day</strong></li>
+                    <li>Same book cannot be issued twice to one member at a time</li>
+                    <li>Members with overdue books cannot borrow until returned</li>
+                </ul>
+            </section>
+        </div>
+    </main>
+
+    <footer class="footer">
+        LibraCore-C &bull; Built with Pure C11, HTML5 &amp; CSS3
+    </footer>
+</body>
+</html>

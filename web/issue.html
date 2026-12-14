@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LibraCore-C | Issue Book</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <a href="index.html" class="brand">Libra<span>Core</span>-C</a>
+        <ul class="nav-links">
+            <li><a href="index.html">Dashboard</a></li>
+            <li><a href="books.html">Books</a></li>
+            <li><a href="members.html">Members</a></li>
+            <li><a href="issue.html" class="active">Issue Book</a></li>
+            <li><a href="return.html">Return Book</a></li>
+            <li><a href="reports.html">Reports</a></li>
+        </ul>
+    </nav>
+
+    <main class="container">
+        <div class="page-header">
+            <h1>Issue a Book</h1>
+            <p>Select a member and an available book. Due date is automatically set to 14 days from today.</p>
+        </div>
+
+        <div class="two-col">
+            <section class="card">
+                <h2>Issue Form</h2>
+                <form action="/issue" method="post">
+                    <div class="form-group">
+                        <label for="member_id">Member ID</label>
+                        <input type="number" id="member_id" name="member_id" min="1" placeholder="Enter Member ID" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="book_id">Book ID</label>
+                        <input type="number" id="book_id" name="book_id" min="1" placeholder="Enter Book ID" required>
+                    </div>
+                    <button type="submit" class="btn btn-accent">Issue Book</button>
+                </form>
+            </section>
+
+            <section class="card">
+                <h2>Borrowing Checks</h2>
+                <ul class="rules-list">
+                    <li>Member must be registered and active.</li>
+                    <li>Member cannot have any overdue unreturned book.</li>
+                    <li>Member can borrow at most <strong>3 books</strong> at once.</li>
+                    <li>Member cannot borrow a second copy of the same book.</li>
+                    <li>Book must have at least 1 available copy.</li>
+                </ul>
+            </section>
+        </div>
+    </main>
+
+    <footer class="footer">
+        LibraCore-C &bull; Built with Pure C11, HTML5 &amp; CSS3
+    </footer>
+</body>
+</html>

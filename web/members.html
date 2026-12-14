@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LibraCore-C | Members</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <a href="index.html" class="brand">Libra<span>Core</span>-C</a>
+        <ul class="nav-links">
+            <li><a href="index.html">Dashboard</a></li>
+            <li><a href="books.html">Books</a></li>
+            <li><a href="members.html" class="active">Members</a></li>
+            <li><a href="issue.html">Issue Book</a></li>
+            <li><a href="return.html">Return Book</a></li>
+            <li><a href="reports.html">Reports</a></li>
+        </ul>
+    </nav>
+
+    <main class="container">
+        <div class="page-header">
+            <h1>Members Management</h1>
+            <p>Register, update, search, and remove library members.</p>
+        </div>
+
+        <section class="card">
+            <h2>Register New Member</h2>
+            <form action="/members/add" method="post">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="name">Full Name</label>
+                        <input type="text" id="name" name="name" placeholder="e.g. Aarav Sharma" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="phone">Phone Number</label>
+                        <input type="text" id="phone" name="phone" placeholder="e.g. 9876543210" required>
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-primary">Register Member</button>
+            </form>
+        </section>
+
+        <section class="card">
+            <h2>Registered Members</h2>
+            <form action="/members" method="get" class="toolbar">
+                <input type="text" name="q" placeholder="Search by Member ID or Name...">
+                <button type="submit" class="btn btn-primary">Search</button>
+                <a href="members.html" class="btn btn-secondary">Show All</a>
+            </form>
+
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Name</th>
+                            <th>Phone</th>
+                            <th>Active Loans</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>1</td>
+                            <td>Aarav Sharma</td>
+                            <td>9876543210</td>
+                            <td><span class="badge badge-warn">2 / 3</span></td>
+                            <td class="actions-cell">
+                                <a href="reports.html" class="btn btn-secondary btn-sm">History</a>
+                                <a href="members.html" class="btn btn-secondary btn-sm">Edit</a>
+                                <button type="button" class="btn btn-danger btn-sm">Remove</button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>2</td>
+                            <td>Diya Patel</td>
+                            <td>9876543211</td>
+                            <td><span class="badge badge-ok">0 / 3</span></td>
+                            <td class="actions-cell">
+                                <a href="reports.html" class="btn btn-secondary btn-sm">History</a>
+                                <a href="members.html" class="btn btn-secondary btn-sm">Edit</a>
+                                <button type="button" class="btn btn-danger btn-sm">Remove</button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        LibraCore-C &bull; Built with Pure C11, HTML5 &amp; CSS3
+    </footer>
+</body>
+</html>

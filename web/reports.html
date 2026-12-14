@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LibraCore-C | Reports</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <a href="index.html" class="brand">Libra<span>Core</span>-C</a>
+        <ul class="nav-links">
+            <li><a href="index.html">Dashboard</a></li>
+            <li><a href="books.html">Books</a></li>
+            <li><a href="members.html">Members</a></li>
+            <li><a href="issue.html">Issue Book</a></li>
+            <li><a href="return.html">Return Book</a></li>
+            <li><a href="reports.html" class="active">Reports</a></li>
+        </ul>
+    </nav>
+
+    <main class="container">
+        <div class="page-header">
+            <h1>Library Reports</h1>
+            <p>View issued books, overdue books, and member borrowing history.</p>
+        </div>
+
+        <div class="tabs">
+            <a href="reports.html" class="tab-link active">Issued Books</a>
+            <a href="reports.html" class="tab-link">Overdue Books</a>
+            <a href="reports.html" class="tab-link">Member History</a>
+        </div>
+
+        <section class="card">
+            <h2>Issued Books Report</h2>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Loan ID</th>
+                            <th>Book Title</th>
+                            <th>Member Name</th>
+                            <th>Issue Date</th>
+                            <th>Due Date</th>
+                            <th>Status</th>
+                            <th>Fine</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>1</td>
+                            <td>The C Programming Language</td>
+                            <td>Aarav Sharma</td>
+                            <td>2026-12-01</td>
+                            <td>2026-12-15</td>
+                            <td><span class="badge badge-ok">On Time</span></td>
+                            <td>Rs. 0</td>
+                        </tr>
+                        <tr>
+                            <td>2</td>
+                            <td>Introduction to Algorithms</td>
+                            <td>Aarav Sharma</td>
+                            <td>2026-11-20</td>
+                            <td>2026-12-04</td>
+                            <td><span class="badge badge-danger">Overdue</span></td>
+                            <td>Rs. 50</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        LibraCore-C &bull; Built with Pure C11, HTML5 &amp; CSS3
+    </footer>
+</body>
+</html>

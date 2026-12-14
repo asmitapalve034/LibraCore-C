@@ -1,0 +1,6 @@
+libracore
+libracore_web
+test_runner
+*.exe
+*.o
+data/

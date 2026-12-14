@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LibraCore-C | Return Book</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <a href="index.html" class="brand">Libra<span>Core</span>-C</a>
+        <ul class="nav-links">
+            <li><a href="index.html">Dashboard</a></li>
+            <li><a href="books.html">Books</a></li>
+            <li><a href="members.html">Members</a></li>
+            <li><a href="issue.html">Issue Book</a></li>
+            <li><a href="return.html" class="active">Return Book</a></li>
+            <li><a href="reports.html">Reports</a></li>
+        </ul>
+    </nav>
+
+    <main class="container">
+        <div class="page-header">
+            <h1>Return a Book</h1>
+            <p>Mark an active loan as returned and calculate late fine (Rs. 5 per day past due date).</p>
+        </div>
+
+        <section class="card">
+            <h2>Return by ID</h2>
+            <form action="/return" method="post">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="member_id">Member ID</label>
+                        <input type="number" id="member_id" name="member_id" min="1" placeholder="Enter Member ID" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="book_id">Book ID</label>
+                        <input type="number" id="book_id" name="book_id" min="1" placeholder="Enter Book ID" required>
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-primary">Return Book</button>
+            </form>
+        </section>
+
+        <section class="card">
+            <h2>Currently Issued Books</h2>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Loan ID</th>
+                            <th>Member</th>
+                            <th>Book</th>
+                            <th>Issue Date</th>
+                            <th>Due Date</th>
+                            <th>Current Fine</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>1</td>
+                            <td>Aarav Sharma (#1)</td>
+                            <td>The C Programming Language (#1)</td>
+                            <td>2026-12-01</td>
+                            <td>2026-12-15</td>
+                            <td><span class="badge badge-ok">Rs. 0</span></td>
+                            <td><button type="button" class="btn btn-primary btn-sm">Return Now</button></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        LibraCore-C &bull; Built with Pure C11, HTML5 &amp; CSS3
+    </footer>
+</body>
+</html>
