@@ -23,6 +23,7 @@ typedef SOCKET socket_t;
 #define INVALID_SOCK INVALID_SOCKET
 #else
 #include <netinet/in.h>
+#include <signal.h>
 #include <sys/socket.h>
 #include <sys/types.h>
 #include <unistd.h>
@@ -31,7 +32,7 @@ typedef int socket_t;
 #define INVALID_SOCK (-1)
 #endif
 
-#define REQ_BUF_SIZE 16384
+#define REQ_BUF_SIZE 32768
 
 /* Growable HTML response buffer */
 typedef struct {
@@ -1549,6 +1550,8 @@ int web_server_run(BookList *books,
         printf("Failed to initialize Winsock.\n");
         return 1;
     }
+#else
+    signal(SIGPIPE, SIG_IGN);
 #endif
 
     server_sock = socket(AF_INET, SOCK_STREAM, 0);
@@ -1564,7 +1567,7 @@ int web_server_run(BookList *books,
 
     memset(&addr, 0, sizeof(addr));
     addr.sin_family = AF_INET;
-    addr.sin_addr.s_addr = htonl(INADDR_LOOPBACK);
+    addr.sin_addr.s_addr = htonl(INADDR_ANY);
     addr.sin_port = htons((unsigned short)port);
 
     if (bind(server_sock, (struct sockaddr *)&addr, sizeof(addr)) != 0) {
